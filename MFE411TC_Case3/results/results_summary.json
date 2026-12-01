@@ -1,0 +1,61 @@
+{
+  "seed": 20261124,
+  "dataset": {
+    "rows": 2358,
+    "columns": 93,
+    "numeric_process_features": 90,
+    "equipment_count": 6,
+    "chamber_count": 3,
+    "missing_cells": 0,
+    "feature_duplicate_rows": 14,
+    "y_mean": 202.7019,
+    "y_median": 140.0,
+    "y_min": 34.0,
+    "y_max": 995.0,
+    "ng_count": 272,
+    "ng_rate": 0.11535
+  },
+  "split": {
+    "outer_folds": 5,
+    "inner_folds": 4,
+    "train_rows": 1885,
+    "holdout_rows": 473
+  },
+  "selected_model": "Random forest, raw",
+  "holdout": {
+    "rmse": 124.4280,
+    "mae": 80.6039,
+    "r2": 0.27516,
+    "spearman": 0.55905,
+    "rmse_95_ci": [111.1274, 138.0614],
+    "mae_95_ci": [72.2812, 89.4209],
+    "r2_95_ci": [0.18113, 0.36032]
+  },
+  "ng_screening": {
+    "roc_auc": 0.76596,
+    "pr_auc": 0.38226,
+    "operating_threshold": 155.8122,
+    "recall": 0.8,
+    "precision": 0.21891,
+    "specificity": 0.62440,
+    "tn": 261,
+    "fp": 157,
+    "fn": 11,
+    "tp": 44
+  },
+  "equipment_transfer": {
+    "rmse": 141.5448,
+    "mae": 102.3900,
+    "r2": 0.06160,
+    "spearman": 0.28849
+  },
+  "leading_signal_families": [
+    {"family": "CF4/O2 recipe", "joint_permutation_rmse_increase": 21.4999},
+    {"family": "RF bias", "joint_permutation_rmse_increase": 5.9550},
+    {"family": "BC gas flow and pressure", "joint_permutation_rmse_increase": 5.6386},
+    {"family": "Bottom temperature PT", "joint_permutation_rmse_increase": 4.5580},
+    {"family": "RF source", "joint_permutation_rmse_increase": 2.9144},
+    {"family": "Atmosphere queue time", "joint_permutation_rmse_increase": 2.4265},
+    {"family": "APC valve position", "joint_permutation_rmse_increase": 1.8220}
+  ]
+}

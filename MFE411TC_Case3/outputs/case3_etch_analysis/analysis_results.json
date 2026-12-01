@@ -1,0 +1,376 @@
+{
+  "data": {
+    "rows": 2358,
+    "columns": 93,
+    "process_features_raw": 90,
+    "process_features_engineered": 111,
+    "equipment_count": 6,
+    "chamber_count": 3,
+    "missing_cells": 0,
+    "feature_duplicate_rows": 14,
+    "y_min": 34.0,
+    "y_mean": 202.70186598812552,
+    "y_median": 140.0,
+    "y_max": 995.0,
+    "ng_count": 272,
+    "ng_rate": 0.11535199321458864
+  },
+  "split": {
+    "outer_folds": 5,
+    "inner_folds": 4,
+    "train_rows": 1885,
+    "holdout_rows": 473,
+    "holdout_ng_rate": 0.11627906976744186,
+    "seed": 20261124
+  },
+  "model_comparison": [
+    {
+      "model": "Random forest, raw",
+      "rmse_mean": 120.87098175508515,
+      "rmse_sd": 7.711260568382334,
+      "mae_mean": 79.7252567952332,
+      "r2_mean": 0.30826201245176144,
+      "pooled_rmse": 121.05576634862736,
+      "pooled_mae": 79.72653887905263,
+      "pooled_r2": 0.3135307946014808
+    },
+    {
+      "model": "Random forest, engineered",
+      "rmse_mean": 121.21126010214113,
+      "rmse_sd": 7.931017191545139,
+      "mae_mean": 79.95116574293934,
+      "r2_mean": 0.3050151924457972,
+      "pooled_rmse": 121.40553656023508,
+      "pooled_mae": 79.95226665921244,
+      "pooled_r2": 0.3095581899075134
+    },
+    {
+      "model": "Histogram gradient boosting",
+      "rmse_mean": 123.81635793893028,
+      "rmse_sd": 9.702512697848032,
+      "mae_mean": 82.2959410007314,
+      "r2_mean": 0.2757162747307198,
+      "pooled_rmse": 124.10059847024206,
+      "pooled_mae": 82.29690189958752,
+      "pooled_r2": 0.27856393557287684
+    },
+    {
+      "model": "Ridge regression",
+      "rmse_mean": 133.03039681276766,
+      "rmse_sd": 9.199137147370317,
+      "mae_mean": 89.38569683201743,
+      "r2_mean": 0.1641477260595918,
+      "pooled_rmse": 133.26723945096927,
+      "pooled_mae": 89.38701535391475,
+      "pooled_r2": 0.16805062387222025
+    },
+    {
+      "model": "Median reference",
+      "rmse_mean": 158.56298456163006,
+      "rmse_sd": 13.201481977335431,
+      "mae_mean": 104.05492168663861,
+      "r2_mean": -0.1845790150990267,
+      "pooled_rmse": 158.96976006582074,
+      "pooled_mae": 104.05305039787798,
+      "pooled_r2": -0.18380217772805052
+    }
+  ],
+  "selected_model": "Random forest, raw",
+  "selected_model_parameters": "TransformedTargetRegressor(check_inverse=False, func=<ufunc 'log1p'>,\n                           inverse_func=<ufunc 'expm1'>,\n                           regressor=RandomForestRegressor(max_features=0.45,\n                                                           min_samples_leaf=3,\n                                                           n_estimators=240,\n                                                           n_jobs=2,\n                                                           random_state=20261124))",
+  "holdout_metrics": {
+    "rmse": 124.42804587818101,
+    "mae": 80.60394663836307,
+    "r2": 0.27515898662230254,
+    "spearman": 0.5590537528507653,
+    "median_ae": 43.65222256278986
+  },
+  "holdout_bootstrap_95": {
+    "rmse": {
+      "low": 111.12741496885523,
+      "high": 138.06144794533043
+    },
+    "mae": {
+      "low": 72.28116872722289,
+      "high": 89.4209236651124
+    },
+    "r2": {
+      "low": 0.1811288531089113,
+      "high": 0.36032366077848926
+    },
+    "spearman": {
+      "low": 0.4888759396107818,
+      "high": 0.6193946958641644
+    }
+  },
+  "operating_threshold": 155.81219143072892,
+  "classification_at_operating_threshold": {
+    "threshold": 155.81219143072892,
+    "accuracy": 0.6448202959830867,
+    "precision": 0.21890547263681592,
+    "recall": 0.8,
+    "f1": 0.34375,
+    "specificity": 0.6244019138755981,
+    "tn": 261,
+    "fp": 157,
+    "fn": 11,
+    "tp": 44,
+    "roc_auc": 0.7659634623749456,
+    "pr_auc": 0.3822638718047229
+  },
+  "classification_at_400": {
+    "threshold": 400.0,
+    "accuracy": 0.8942917547568711,
+    "precision": 0.7777777777777778,
+    "recall": 0.12727272727272726,
+    "f1": 0.21875,
+    "specificity": 0.9952153110047847,
+    "tn": 416,
+    "fp": 2,
+    "fn": 48,
+    "tp": 7,
+    "roc_auc": 0.7659634623749456,
+    "pr_auc": 0.3822638718047229
+  },
+  "noise_robustness": {
+    "1%": {
+      "rmse": 124.62827701093252,
+      "mae": 80.66913112238414,
+      "r2": 0.27282426355806744,
+      "spearman": 0.555963873670052,
+      "median_ae": 44.23735002677378
+    },
+    "2%": {
+      "rmse": 125.41714912785517,
+      "mae": 81.73783817860962,
+      "r2": 0.2635893737377345,
+      "spearman": 0.542980905146512,
+      "median_ae": 46.226501221336434
+    },
+    "5%": {
+      "rmse": 125.73856997417755,
+      "mae": 82.4530970423667,
+      "r2": 0.25980996981210613,
+      "spearman": 0.5490152466222334,
+      "median_ae": 46.57422279481446
+    }
+  },
+  "equipment_generalization": {
+    "pooled_metrics": {
+      "rmse": 141.5447661689322,
+      "mae": 102.3899556497927,
+      "r2": 0.06159896182146052,
+      "spearman": 0.28849107564752335,
+      "median_ae": 72.14705359633686
+    },
+    "fold_metrics": [
+      {
+        "rmse": 194.937067160238,
+        "mae": 136.24110818352005,
+        "r2": -0.29106087035396766,
+        "spearman": 0.08392794658064247,
+        "median_ae": 72.72621894315424,
+        "held_out_equipment": "ANMOR900",
+        "test_rows": 296
+      },
+      {
+        "rmse": 111.72444593561494,
+        "mae": 85.66423943475107,
+        "r2": -0.110989263397127,
+        "spearman": 0.18489954152588514,
+        "median_ae": 69.52941687170055,
+        "held_out_equipment": "ANMORA00",
+        "test_rows": 954
+      },
+      {
+        "rmse": 144.00620856586664,
+        "mae": 103.25756160532167,
+        "r2": 0.32273204270623135,
+        "spearman": 0.69638181537236,
+        "median_ae": 67.16328423145035,
+        "held_out_equipment": "ANMORB00",
+        "test_rows": 373
+      },
+      {
+        "rmse": 155.70573870086744,
+        "mae": 108.35332460018283,
+        "r2": -0.38824866944844016,
+        "spearman": 0.024767812684978047,
+        "median_ae": 62.53257005059629,
+        "held_out_equipment": "ANMORC00",
+        "test_rows": 429
+      },
+      {
+        "rmse": 146.8114658118044,
+        "mae": 107.38818296940984,
+        "r2": 0.437417911239791,
+        "spearman": 0.713550113615097,
+        "median_ae": 78.33923509955352,
+        "held_out_equipment": "ANMORD00",
+        "test_rows": 151
+      },
+      {
+        "rmse": 131.87137112453505,
+        "mae": 117.2271007644674,
+        "r2": -1.286385797899198,
+        "spearman": 0.17967738508203096,
+        "median_ae": 119.32979876250891,
+        "held_out_equipment": "ANMORE00",
+        "test_rows": 155
+      }
+    ]
+  },
+  "top_features": [
+    {
+      "feature": "CF4",
+      "family": "CF4/O2 recipe",
+      "importance_mean": 7.364419711182515,
+      "importance_sd": 1.2139401071027265
+    },
+    {
+      "feature": "O2",
+      "family": "CF4/O2 recipe",
+      "importance_mean": 3.644770244998946,
+      "importance_sd": 0.8529079782456702
+    },
+    {
+      "feature": "AT TIMES",
+      "family": "Atmosphere queue time",
+      "importance_mean": 2.3359571821565845,
+      "importance_sd": 0.5648629191401896
+    },
+    {
+      "feature": "RF_BI_VPP_AVE_03",
+      "family": "RF bias",
+      "importance_mean": 2.0887597273205905,
+      "importance_sd": 0.6256232452133309
+    },
+    {
+      "feature": "RF_SO_VPP_AVE_03",
+      "family": "RF source",
+      "importance_mean": 1.6631277022745252,
+      "importance_sd": 0.4383383059759074
+    },
+    {
+      "feature": "RF_BI_VPP_MIN_03",
+      "family": "RF bias",
+      "importance_mean": 1.4327429834790997,
+      "importance_sd": 0.4076942461382448
+    },
+    {
+      "feature": "BC_FLOW_AVE_04",
+      "family": "BC gas flow and pressure",
+      "importance_mean": 0.899135379186341,
+      "importance_sd": 0.22083229184934386
+    },
+    {
+      "feature": "RF_SO_VPP_AVE_04",
+      "family": "RF source",
+      "importance_mean": 0.7367194869926899,
+      "importance_sd": 0.17167937632885852
+    },
+    {
+      "feature": "BC_FLOW_AVE_02",
+      "family": "BC gas flow and pressure",
+      "importance_mean": 0.734608293788385,
+      "importance_sd": 0.33821684384900014
+    },
+    {
+      "feature": "BC_PRESSURE_AVE_05",
+      "family": "BC gas flow and pressure",
+      "importance_mean": 0.6297194602455946,
+      "importance_sd": 0.6328961675432572
+    },
+    {
+      "feature": "RF_BI_T_AVE_01",
+      "family": "RF bias",
+      "importance_mean": 0.5745928719983248,
+      "importance_sd": 0.12234973352837698
+    },
+    {
+      "feature": "BC_FLOW_MAX_02",
+      "family": "BC gas flow and pressure",
+      "importance_mean": 0.4992634970614219,
+      "importance_sd": 0.3158991182546352
+    },
+    {
+      "feature": "BTM_TP_PT_MAX_01",
+      "family": "Bottom temperature PT",
+      "importance_mean": 0.4398606041220461,
+      "importance_sd": 0.12254059030885164
+    },
+    {
+      "feature": "APC_POS_MAX_03",
+      "family": "APC valve position",
+      "importance_mean": 0.41188523096721213,
+      "importance_sd": 0.11840930117976728
+    },
+    {
+      "feature": "BC_FLOW_AVE_03",
+      "family": "BC gas flow and pressure",
+      "importance_mean": 0.38349453130086103,
+      "importance_sd": 0.32566823390636085
+    }
+  ],
+  "group_importance": [
+    {
+      "family": "CF4/O2 recipe",
+      "n_features": 2,
+      "rmse_increase_mean": 20.915975806502242,
+      "rmse_increase_low": 17.02460948151136,
+      "rmse_increase_high": 24.706571497714325
+    },
+    {
+      "family": "RF bias",
+      "n_features": 20,
+      "rmse_increase_mean": 5.5021754165605445,
+      "rmse_increase_low": 3.815030373796222,
+      "rmse_increase_high": 6.825077663434202
+    },
+    {
+      "family": "BC gas flow and pressure",
+      "n_features": 13,
+      "rmse_increase_mean": 5.33896619389026,
+      "rmse_increase_low": 2.6546410321250278,
+      "rmse_increase_high": 7.094840683121137
+    },
+    {
+      "family": "Bottom temperature PT",
+      "n_features": 15,
+      "rmse_increase_mean": 4.633116993346,
+      "rmse_increase_low": 3.3901983960886497,
+      "rmse_increase_high": 5.9973054912775945
+    },
+    {
+      "family": "RF source",
+      "n_features": 9,
+      "rmse_increase_mean": 3.0355219908516657,
+      "rmse_increase_low": 2.1665412339923362,
+      "rmse_increase_high": 3.842069771973032
+    },
+    {
+      "family": "Atmosphere queue time",
+      "n_features": 1,
+      "rmse_increase_mean": 2.58773781202936,
+      "rmse_increase_low": 1.6180631666385836,
+      "rmse_increase_high": 3.3525594100515006
+    },
+    {
+      "family": "APC valve position",
+      "n_features": 15,
+      "rmse_increase_mean": 1.8264299736611123,
+      "rmse_increase_low": 0.8588161295478528,
+      "rmse_increase_high": 2.679271831165835
+    },
+    {
+      "family": "Bottom temperature BUS",
+      "n_features": 15,
+      "rmse_increase_mean": -0.5990752492163313,
+      "rmse_increase_low": -1.288305765164509,
+      "rmse_increase_high": 0.08725733309234365
+    }
+  ],
+  "software": {
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  }
+}
